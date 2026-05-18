@@ -1,0 +1,86 @@
+<div id="p2pMarketSection" class="control-panel d-none">
+    <div class="panel-header bg-white pb-0 border-bottom-0" style="position: relative;">
+        <ul class="nav nav-tabs border-bottom-0 w-100" id="tradeTabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-side="1">MUA USDT <small class="text-muted">(Ads Bán)</small></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-side="0">BÁN USDT <small class="text-muted">(Ads Mua)</small></a>
+            </li>
+        </ul>
+        
+        <div class="d-flex align-items-center" style="position: absolute; right: 20px; top: 10px;">
+            <div id="updateStatus" class="me-3 text-secondary d-flex align-items-center" style="font-size: 13px; font-weight: 500;">
+                <i id="bgLoadingSpinner" class="fas fa-sync-alt fa-spin text-primary me-2 d-none"></i>
+                <span id="lastUpdateTimeText">Chưa cập nhật</span>
+            </div>
+            <button id="refreshMarketBtn" class="btn btn-sm btn-outline-secondary">Làm Mới P2P</button>
+        </div>
+    </div>
+    
+    <div class="p-2 border-bottom filter-section bg-light">
+        <div class="d-flex flex-wrap gap-3 align-items-center mb-2">
+            <span class="fw-bold text-secondary ms-2"><i class="fas fa-filter"></i> BỘ LỌC:</span>
+            <div class="input-group input-group-sm" style="width: 220px;">
+                <span class="input-group-text bg-white text-secondary">Biên độ (Max-Min) ≥</span>
+                <input type="number" class="form-control" id="filterDeltaX" placeholder="USDT">
+            </div>
+            <div class="input-group input-group-sm" style="width: 150px;">
+                <span class="input-group-text bg-white text-secondary">Min ≤</span>
+                <input type="number" class="form-control" id="filterLimitY" placeholder="USDT">
+            </div>
+            <div class="input-group input-group-sm" style="width: 150px;">
+                <span class="input-group-text bg-white text-secondary">Max ≥</span>
+                <input type="number" class="form-control" id="filterLimitMax" placeholder="USDT">
+            </div>
+            <div class="input-group input-group-sm ms-auto" style="width: 170px;">
+                <span class="input-group-text bg-white text-secondary"><i class="fas fa-clock"></i>&nbsp;Tự động</span>
+                <select class="form-select" id="autoRefreshSelect">
+                    <option value="0">Tắt</option>
+                    <option value="10">10 giây</option>
+                    <option value="30">30 giây</option>
+                    <option value="60">60 giây</option>
+                </select>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-3 align-items-center ms-2 ps-5">
+            <div class="input-group input-group-sm" style="width: 220px;">
+                <span class="input-group-text bg-white text-secondary">PTTT</span>
+                <input type="text" class="form-control" id="filterPayment" placeholder="Tên phương thức...">
+            </div>
+            <div class="input-group input-group-sm" style="width: 220px;">
+                <span class="input-group-text bg-white text-secondary fw-bold text-primary">Lãi mong muốn</span>
+                <input type="number" class="form-control" id="filterMargin" placeholder="0.5" step="0.01">
+                <span class="input-group-text bg-white text-secondary">%</span>
+            </div>
+            <button class="btn btn-sm btn-primary ms-auto" id="btnApplyFilters">Áp dụng & Lưu</button>
+        </div>
+    </div>
+
+    <div id="recommendationPanel" class="p-2 border-bottom d-flex flex-wrap gap-4 align-items-center d-none" style="background-color: #f0fdf4; font-size: 13.5px;">
+        <span class="fw-bold text-success ms-2"><i class="fas fa-lightbulb text-warning"></i> GỢI Ý ĐẶT GIÁ:</span>
+        <div><span class="text-secondary">Mua vào (Ads Mua):</span> <strong class="text-danger" id="recBuyPrice" style="font-size: 15px;">...</strong> <small class="text-muted">(Top <span id="recBuyRank"></span>)</small></div>
+        <div><span class="text-secondary">Bán ra (Ads Bán):</span> <strong class="text-success" id="recSellPrice" style="font-size: 15px;">...</strong> <small class="text-muted">(Top <span id="recSellRank"></span>)</small></div>
+        <div><span class="text-secondary">Biên lợi nhuận:</span> <strong class="text-primary" id="recActualMargin">...</strong></div>
+        <div id="recErrorMsg" class="text-danger fw-bold d-none ms-auto me-2">Không tìm thấy cặp giá thỏa mãn!</div>
+    </div>
+
+    <div class="panel-body p-0">
+        <div class="table-responsive">
+            <table class="table p2p-table mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="padding-left: 20px;">Nhà Quảng Cáo</th>
+                        <th>Giá Cả</th>
+                        <th>Khả Dụng / Giới Hạn</th>
+                        <th>Phương Thức Thanh Toán</th>
+                    </tr>
+                </thead>
+                <tbody id="p2pTableBody"></tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-center p-4 border-top bg-white">
+            <nav><ul class="custom-pagination" id="paginationControls"></ul></nav>
+        </div>
+    </div>
+</div>

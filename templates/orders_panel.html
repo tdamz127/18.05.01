@@ -1,0 +1,194 @@
+<div id="ordersSection" class="control-panel d-none">
+    
+    <!-- SECTION THÔNG TIN SỐ DƯ -->
+    <div class="p-3 mb-3 bg-white rounded border shadow-sm">
+        
+        <!-- Dòng 1: Ngân hàng -->
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="fw-bold text-dark" style="font-size: 14.5px;"><i class="fas fa-university text-primary"></i> Số dư Ngân hàng (KZT)</div>
+            <div>
+                <button class="btn btn-sm btn-outline-primary py-0 px-3" id="btnEditBank"><i class="fas fa-edit"></i> Sửa KZT</button>
+                <button class="btn btn-sm btn-success py-0 px-3 d-none" id="btnSaveBank"><i class="fas fa-save"></i> Lưu KZT</button>
+            </div>
+        </div>
+        <div class="row g-3 mb-3 pb-3 border-bottom">
+            <div class="col-md-6">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-light fw-bold" style="width: 140px;">Freedom Bank</span>
+                    <input type="text" class="form-control text-dark fw-bold" id="bankFreedom" placeholder="0.00" disabled>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-light fw-bold" style="width: 140px;">Bank Center Credit</span>
+                    <input type="text" class="form-control text-dark fw-bold" id="bankBCC" placeholder="0.00" disabled>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dòng 2: Bybit USDT -->
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="fw-bold text-dark" style="font-size: 14.5px;"><i class="fab fa-bitcoin text-warning"></i> Số dư Bybit (USDT)</div>
+            <div>
+                <span id="timeRefreshUsdt" class="me-2 text-muted fw-bold" style="font-size: 12px;"></span>
+                <button class="btn btn-sm btn-outline-secondary py-0 px-3" id="btnRefreshUsdt" title="Làm mới số dư Bybit"><i class="fas fa-sync-alt"></i> Làm mới USDT</button>
+            </div>
+        </div>
+        <div class="bg-light p-2 rounded border d-flex justify-content-between align-items-center" style="font-size: 13.5px;">
+            <div class="flex-grow-1"><span class="fw-bold text-secondary">FUNDING:</span> <span class="text-success ms-1">Avail: <span id="balFundAvail">0.00</span></span> | <span class="text-danger">Lock: <span id="balFundLock">0.00</span></span></div>
+            <div class="flex-grow-1 border-start ps-3"><span class="fw-bold text-secondary">UNIFIED:</span> <span class="text-success ms-1">Avail: <span id="balUnifiedAvail">0.00</span></span> | <span class="text-danger">Lock: <span id="balUnifiedLock">0.00</span></span></div>
+            <div class="flex-grow-1 border-start ps-3"><span class="fw-bold text-secondary">EARN:</span> <span class="text-success ms-1">Avail: <span id="balEarnAvail">0.00</span></span> | <span class="text-danger">Lock: <span id="balEarnLock">0.00</span></span></div>
+            <div class="flex-grow-1 border-start ps-3"><span class="fw-bold text-primary">TỔNG (TOTAL):</span> <span class="text-success ms-1">Avail: <span id="balTotalAvail" class="fw-bold">0.00</span></span> | <span class="text-danger">Lock: <span id="balTotalLock" class="fw-bold">0.00</span></span> | <span class="text-dark fw-bold ms-1">All: <span id="balTotalAll">0.00</span></span></div>
+        </div>
+    </div>
+
+    <!-- SECTION QUẢNG CÁO ĐANG ONLINE -->
+    <div class="p-3 mb-3 bg-white rounded border shadow-sm">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-bold text-success mb-0"><i class="fas fa-broadcast-tower"></i> Quảng Cáo Đang Online</h6>
+            <div>
+                <span id="timeRefreshOnlineAds" class="me-2 text-muted fw-bold" style="font-size: 12px;"></span>
+                <button class="btn btn-sm btn-outline-success py-0 px-3" id="btnRefreshOnlineAds" title="Làm mới danh sách QC"><i class="fas fa-sync-alt"></i></button>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" style="font-size: 13.5px;">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã QC / Loại</th>
+                        <th>Giá (KZT)</th>
+                        <th>Số lượng / Hạn mức</th>
+                        <th class="text-end">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="onlineAdsBodyOrdersTab">
+                    <tr><td colspan="4" class="text-center text-muted py-3">Không có quảng cáo nào đang Online</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TABS ĐƠN HÀNG -->
+    <div class="panel-header bg-white pb-0 border-bottom-0">
+        <ul class="nav nav-tabs border-bottom-0 w-100" id="ordersSubTabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-target="pendingOrdersList" style="cursor: pointer;">Đơn Hàng Pending</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-target="oldOrdersList" style="cursor: pointer;">Đơn Hàng Cũ</a>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="panel-body pt-3">
+        <!-- =================== SUB-TAB: PENDING =================== -->
+        <div id="pendingOrdersList">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-warning mb-0"><i class="fas fa-hourglass-half"></i> Đơn hàng đang chờ xử lý</h6>
+                <div>
+                    <span id="timeRefreshPending" class="me-2 text-muted fw-bold" style="font-size: 12px;"></span>
+                    <button class="btn btn-sm btn-outline-primary" id="btnRefreshPending"><i class="fas fa-sync-alt"></i> Làm Mới</button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table p2p-table">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ngày Tạo / ID</th>
+                            <th>Đối tác (Nickname/Real Name)</th>
+                            <th>Số Lượng (Token / Fiat)</th>
+                            <th>Giá</th>
+                            <th>Trạng Thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pendingOrdersBody">
+                        <tr><td colspan="5" class="text-center text-muted py-4">Bấm "Làm Mới" để tải dữ liệu...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- =================== SUB-TAB: CŨ =================== -->
+        <div id="oldOrdersList" class="d-none">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-secondary mb-0"><i class="fas fa-history"></i> Đơn hàng cũ (Đã loại trừ Pending)</h6>
+                <div>
+                    <span id="timeRefreshOld" class="me-2 text-muted fw-bold" style="font-size: 12px;"></span>
+                    <button class="btn btn-sm btn-outline-primary" id="btnRefreshOld"><i class="fas fa-sync-alt"></i> Làm Mới</button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table p2p-table">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ngày Tạo / ID</th>
+                            <th>Đối tác (Nickname/Real Name)</th>
+                            <th>Số Lượng (Token / Fiat)</th>
+                            <th>Giá</th>
+                            <th>Trạng Thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="oldOrdersBody">
+                        <tr><td colspan="5" class="text-center text-muted py-4">Bấm "Làm Mới" để tải dữ liệu...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Chi Tiết & Chat Đơn Hàng (Giữ nguyên gốc của bạn) -->
+<div class="modal fade" id="orderDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 90vw;">
+        <div class="modal-content" style="height: 85vh; border-radius: 8px; overflow: hidden;">
+            <div class="border-bottom d-flex justify-content-between align-items-center px-4 py-3 bg-white">
+                <div>
+                    <h4 class="fw-bold mb-1 text-dark" style="font-size: 20px;">Mã đơn: <span id="dtOrderIdVal">...</span></h4>
+                    <div class="text-secondary" style="font-size: 13px;">Tài khoản: <span id="dtAccountName">...</span></div>
+                </div>
+                <div class="d-flex align-items-center gap-4">
+                    <div class="text-secondary" style="font-size: 13px;">Thời gian tạo: <span id="dtCreateTime">...</span></div>
+                    <button type="button" class="btn btn-light border fw-bold px-4" data-bs-dismiss="modal" style="background-color: #f1f3f5; color: #333;">ĐÓNG</button>
+                </div>
+            </div>
+
+            <div class="modal-body p-0" style="overflow: hidden;">
+                <div class="row g-0 h-100">
+                    <div class="col-md-6 border-end bg-white h-100 p-4" style="overflow-y: auto;">
+                        <h5 class="fw-bold" style="color: #f5a623; letter-spacing: 0.5px;">THÔNG TIN GIAO DỊCH</h5>
+                        <hr style="border-top: 2px solid #f5a623; opacity: 1; margin-top: 10px; margin-bottom: 20px;">
+                        
+                        <div class="text-center py-5" id="orderDetailLoading"><i class="fas fa-spinner fa-spin text-primary fa-2x"></i></div>
+                        <div id="orderDetailBody" class="d-none" style="font-size: 14.5px; color: #333;"></div>
+                    </div>
+
+                    <div class="col-md-6 d-flex flex-column h-100" style="background-color: #f8f9fa;">
+                        <div class="px-4 py-3 bg-white border-bottom d-flex align-items-center gap-3">
+                            <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 45px; height: 45px; font-size: 20px;" id="dtPartnerInitials">U</div>
+                            <div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="fw-bold text-dark" style="font-size: 16px;" id="dtPartnerName">...</span>
+                                    <span class="badge bg-danger rounded-pill" style="font-size: 11px;">Mới</span>
+                                </div>
+                                <div class="text-muted mt-1" style="font-size: 12px;">UID: <span id="dtPartnerUID">...</span></div>
+                            </div>
+                        </div>
+
+                        <div class="flex-grow-1 p-4" id="chatMessagesArea" style="overflow-y: auto; display: flex; flex-direction: column-reverse; background-color: #f8f9fa;">
+                            <div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin"></i> Đang tải tin nhắn...</div>
+                        </div>
+
+                        <div class="p-3 bg-white border-top">
+                            <div class="d-flex align-items-center gap-2">
+                                <input type="file" id="chatFileInput" class="d-none" accept="image/png, image/jpeg, image/jpg, application/pdf">
+                                <button class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; border-width: 1.5px;" id="btnAttachFile" title="Gửi ảnh/File"><i class="fas fa-plus fw-bold"></i></button>
+                                <input type="text" id="chatInputMessage" class="form-control rounded-pill bg-light border-0 px-4 py-2" placeholder="Nhập tin nhắn..." autocomplete="off" style="font-size: 15px;">
+                                <button class="btn btn-primary rounded-pill fw-bold px-4 py-2" id="btnSendChat" style="font-size: 15px;">GỬI</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
